@@ -48,7 +48,8 @@ export function menuLine(item) {
 // The original item must not change.
 // withDiscount({ ..., price: 45 }, 10) → { ..., price: 41 }   (45 × 0.9 = 40.5 → 41)
 export function withDiscount(item, percent) {
-  
+  const discountedPrice = Math.round(item.price * (1 - percent / 100));
+  return { ...item, price: discountedPrice };
 }
 
 // Task 7 — reduce + find
@@ -56,25 +57,44 @@ export function withDiscount(item, percent) {
 // Each line costs  (price of that menu item) × qty.
 // orderTotal(orders[0], menu) → 160   (2 × 45 + 1 × 70)
 export function orderTotal(order, menu) {
-  // TODO
+  return order.items.reduce((sum, entry) => {
+    const item = findItem(menu, entry.menuId);
+    return sum + (item ? item.price * entry.qty : 0);
+
+  }, 0);
 }
 
 // Task 8 — map + reduce   (this is quiz Q10 again!)
 // Return the average order total, rounded to 2 decimal places.
 // Return 0 when there are no orders.
 export function averageOrder(orders, menu) {
-  // TODO
+  if (orders.length === 0) return 0;
+  const totals = orders.map((order) => orderTotal(order, menu));
+  const grandTotal = totals.reduce((sum, total) => sum + total, 0);
+  return Number((grandTotal / orders.length).toFixed(2));
 }
 
 // ───────────── Stretch (optional) ─────────────
 
 // Task 9 — return the NAME of the item with the highest total quantity sold.
 export function bestSeller(orders, menu) {
-  // TODO
+  const qtyById = orders
+  .flatMap((order) => order.items)
+  .reduce((acc, { menuId, qty}) => ({
+    ...acc,
+    [menuId]: (acc[menuId] || 0) + qty,
+
+  }), {});
+
+  const [topId] = Object.entries(qtyById).reduce((best, current) => current[1] > best[1] ? current : best);
+  return findItem(menu, topId).name;
 }
 
 // Task 10 — group item names by category:
 // { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
 export function namesByCategory(menu) {
-  // TODO
+  return menu.reduce((acc, item) => ({
+    ...acc,
+    [item.category]: [...(acc[item.category] || []), item.name],
+  }), {});
 }
