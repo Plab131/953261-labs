@@ -79,12 +79,12 @@ export function averageOrder(orders, menu) {
 // Task 9 — return the NAME of the item with the highest total quantity sold.
 export function bestSeller(orders, menu) {
   const qtyById = orders
-  .flatMap((order) => order.items)
-  .reduce((acc, { menuId, qty}) => ({
-    ...acc,
-    [menuId]: (acc[menuId] || 0) + qty,
+    .flatMap((order) => order.items)
+    .reduce((acc, { menuId, qty }) => ({
+      ...acc,
+      [menuId]: (acc[menuId] || 0) + qty,
 
-  }), {});
+    }), {});
 
   const [topId] = Object.entries(qtyById).reduce((best, current) => current[1] > best[1] ? current : best);
   return findItem(menu, topId).name;
@@ -97,4 +97,18 @@ export function namesByCategory(menu) {
     ...acc,
     [item.category]: [...(acc[item.category] || []), item.name],
   }), {});
+}
+
+export function itemsWithTag(menu = [], tag = "") {
+  const normalizedTag = String(tag).trim().toLowerCase();
+
+  return menu
+    .filter(
+      (item) =>
+        normalizedTag.length > 0 &&
+        Boolean(item) &&
+        Array.isArray(item.tags) &&
+        item.tags.some((t) => String(t).trim().toLowerCase() === normalizedTag)
+    )
+    .map((item) => item.name);
 }
