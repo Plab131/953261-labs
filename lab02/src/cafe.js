@@ -8,27 +8,29 @@
 // Return an array of item names, in menu order.
 // menuNames(menu) → ["Thai Iced Tea", "Americano", ...]
 export function menuNames(menu) {
-  // TODO
+  return menu.map((item) => item.name);
 }
 
 // Task 2 — filter
 // Return only the items whose `available` is true.
 export function availableItems(menu) {
-  // TODO
+  return menu.filter((item) => item.available);
 }
 
 // Task 3 — find
 // Return the item with this id, or undefined if there is none.
 // findItem(menu, "F01") → { id: "F01", name: "Khao Soi", ... }
 export function findItem(menu, id) {
-  // TODO
+  return menu.find((item) => item.id === id);
 }
 
 // Task 4 — filter + map
 // Return the NAMES of the available items in one category.
 // availableIn(menu, "dessert") → ["Mango Sticky Rice", "Coconut Ice Cream"]
 export function availableIn(menu, category) {
-  // TODO
+  return menu
+    .filter((item) => item.available && item.category === category)
+    .map((item) => item.name);
 }
 
 // Task 5 — template literal + destructuring
@@ -37,7 +39,8 @@ export function availableIn(menu, category) {
 //   "Butterfly Pea Soda — 50 THB (sold out)"     ← when available is false
 // Hint: start with  const { name, price, available } = item;
 export function menuLine(item) {
-  // TODO
+  const { name, price, available } = item;
+  return available ? `${name} — ${price} THB` : `${name} — ${price} THB (sold out)`;
 }
 
 // Task 6 — spread
@@ -45,7 +48,7 @@ export function menuLine(item) {
 // The original item must not change.
 // withDiscount({ ..., price: 45 }, 10) → { ..., price: 41 }   (45 × 0.9 = 40.5 → 41)
 export function withDiscount(item, percent) {
-  // TODO
+  
 }
 
 // Task 7 — reduce + find
