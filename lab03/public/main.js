@@ -30,9 +30,7 @@ async function start() {
     const data = await getPageData();
     const { shop } = data;
 
-    shopName.textContent = shop.name;
-    shopInfo.textContent = `${shop.location} · open ${shop.hours} · ${shop.message}`;
-
+    shopInfo.textContent = `${shop.branch} · open ${shop.opens}–${shop.closes} · ${shop.message}`;
     menu = data.menu;
     showMenu("all");
     status.textContent = "";
