@@ -30,13 +30,10 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | `GET /api/menu` | 200, all 9 menu items |
 | `GET /api/menu?category=drink` | 200, menu items in that category |
 | `GET /api/menu/F01` | 200, one menu item |
-| `GET /api/menu/X99` | 404, `{ error: "No menu item with id X99" }` |
 | `POST /api/orders` (valid body) | 201, the created order |
 | `POST /api/orders` (unknown `itemId` or invalid `qty`) | 400, `{ error: "..." }` |
 | `GET /api/orders` | 200, all orders |
 | `DELETE /api/orders/1` | 204, no body |
-| `DELETE /api/orders/999` | 404, `{ error: "No order with id 999" }` |
-| `GET /api/pizza` (any other `/api` route) | 404, `{ error: "No route GET /api/pizza" }` |
 | _add one row for each of your routes_ | |
 
 ## Screenshot
