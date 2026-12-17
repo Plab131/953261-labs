@@ -92,3 +92,6 @@ app.get("/api/orders", (req, res) => {
 // Task 7 — any other /api address → 404 { error: "No route GET /api/pizza" }.  Keep it LAST.
 //   Hint: app.use("/api", (req, res) => { … })   req.method   req.originalUrl
 // TODO Task 7
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: `No route ${req.method} ${req.originalUrl}` });
+});
